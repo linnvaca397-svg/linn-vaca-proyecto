@@ -1,0 +1,44 @@
+
+.pagina {
+    width: 90%;
+    margin: auto;
+    font-family: Arial;
+}
+
+.encabezado {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.encabezado h1 {
+    color: green;
+}
+
+.encabezado p {
+    color: gray;
+}
+
+.menu {
+    margin-bottom: 20px;
+}
+
+.menu button {
+    background-color: green;
+    color: white;
+    padding: 10px;
+    margin: 5px;
+    border: none;
+    cursor: pointer;
+}
+
+.menu button:hover {
+    background-color: darkgreen;
+}
+
+.menu button.activo {
+    background-color: darkgreen;
+}
+
+.contenido {
+    width: 100%;
+}

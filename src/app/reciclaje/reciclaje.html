@@ -1,0 +1,60 @@
+<main class="contenedor">
+  <header class="titulo">
+    <h2>Registro de materiales reciclables</h2>
+    <p>Centro de Biotecnología Agropecuaria · SENA</p>
+  </header>
+
+  <section class="tarjeta">
+    <h3>Registrar entrega</h3>
+    <form (ngSubmit)="registrar()">
+      <label for="reciclaje-nombre">Nombre del responsable</label>
+      <input id="reciclaje-nombre" type="text" name="nombre" [(ngModel)]="nombre"
+             placeholder="Ingrese el nombre">
+
+      <label for="reciclaje-medida">Peso recolectado en kilogramos</label>
+      <input id="reciclaje-medida" type="number" name="medida" [(ngModel)]="medida"
+             placeholder="Peso recolectado en kilogramos">
+
+      <label for="reciclaje-tipo">Tipo de material</label>
+      <select id="reciclaje-tipo" name="tipo" [(ngModel)]="tipo">
+        <option value="">Seleccione una opción</option>
+        @for (opcion of opciones; track opcion) {
+          <option [value]="opcion">{{ opcion }}</option>
+        }
+      </select>
+
+      @if (mensajeError) {
+        <p class="error">{{ mensajeError }}</p>
+      }
+      <button type="submit">Registrar</button>
+    </form>
+  </section>
+
+  <section class="tarjeta">
+    <h3>Listado de entregas</h3>
+    @if (registros.length === 0) {
+      <p class="vacio">No hay registros disponibles</p>
+    } @else {
+      @for (registro of registros; track registro.id) {
+        <article class="registro">
+          <div>
+            <h4>{{ registro.nombre }}</h4>
+            <p>Peso recolectado en kilogramos: {{ registro.medida }} kg · Tipo de material: {{ registro.tipo }}</p>
+            @if (registro.medida >= 5) {
+              <span class="clasificacion">Entrega grande</span>
+            } @else {
+              <span class="clasificacion">Entrega pequeña</span>
+            }
+          </div>
+          <button type="button" class="eliminar" (click)="eliminar(registro.id)">Eliminar</button>
+        </article>
+      }
+    }
+  </section>
+
+  <section class="tarjeta resumen">
+    <div><strong>{{ total }}</strong><span>Total entregas</span></div>
+    <div><strong>{{ cantidadAltos }}</strong><span>Entrega grande</span></div>
+    <div><strong>{{ cantidadBajos }}</strong><span>Entrega pequeña</span></div>
+  </section>
+</main>

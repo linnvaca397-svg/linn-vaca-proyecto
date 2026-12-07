@@ -1,0 +1,60 @@
+<main class="contenedor">
+  <header class="titulo">
+    <h2>Registro de plantas de un vivero</h2>
+    <p>Centro de Biotecnología Agropecuaria · SENA</p>
+  </header>
+
+  <section class="tarjeta">
+    <h3>Registrar planta</h3>
+    <form (ngSubmit)="registrar()">
+      <label for="vivero-nombre">Nombre de la planta</label>
+      <input id="vivero-nombre" type="text" name="nombre" [(ngModel)]="nombre"
+             placeholder="Ingrese el nombre">
+
+      <label for="vivero-medida">Altura en centímetros</label>
+      <input id="vivero-medida" type="number" name="medida" [(ngModel)]="medida"
+             placeholder="Altura en centímetros">
+
+      <label for="vivero-tipo">Tipo de planta</label>
+      <select id="vivero-tipo" name="tipo" [(ngModel)]="tipo">
+        <option value="">Seleccione una opción</option>
+        @for (opcion of opciones; track opcion) {
+          <option [value]="opcion">{{ opcion }}</option>
+        }
+      </select>
+
+      @if (mensajeError) {
+        <p class="error">{{ mensajeError }}</p>
+      }
+      <button type="submit">Registrar</button>
+    </form>
+  </section>
+
+  <section class="tarjeta">
+    <h3>Listado de plantas</h3>
+    @if (registros.length === 0) {
+      <p class="vacio">No hay registros disponibles</p>
+    } @else {
+      @for (registro of registros; track registro.id) {
+        <article class="registro">
+          <div>
+            <h4>{{ registro.nombre }}</h4>
+            <p>Altura en centímetros: {{ registro.medida }} cm · Tipo de planta: {{ registro.tipo }}</p>
+            @if (registro.medida >= 30) {
+              <span class="clasificacion">Planta alta</span>
+            } @else {
+              <span class="clasificacion">Planta baja</span>
+            }
+          </div>
+          <button type="button" class="eliminar" (click)="eliminar(registro.id)">Eliminar</button>
+        </article>
+      }
+    }
+  </section>
+
+  <section class="tarjeta resumen">
+    <div><strong>{{ total }}</strong><span>Total plantas</span></div>
+    <div><strong>{{ cantidadAltos }}</strong><span>Planta alta</span></div>
+    <div><strong>{{ cantidadBajos }}</strong><span>Planta baja</span></div>
+  </section>
+</main>

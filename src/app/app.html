@@ -1,0 +1,39 @@
+<div class="pagina">
+
+  <h1>Centro de Biotecnología Agropecuaria</h1>
+  <p>SENA</p>
+
+  <div class="menu">
+    <button (click)="mostrar('vivero')">Vivero</button>
+    <button (click)="mostrar('culturales')">Culturales</button>
+    <button (click)="mostrar('reciclaje')">Reciclaje</button>
+    <button (click)="mostrar('herramientas')">Herramientas</button>
+    <button (click)="mostrar('veterinaria')">Veterinaria</button>
+    <button (click)="mostrar('rutas')">Rutas</button>
+  </div>
+
+  @if (pagina === 'vivero') {
+    <app-vivero></app-vivero>
+  }
+
+  @if (pagina === 'culturales') {
+    <app-culturales></app-culturales>
+  }
+
+  @if (pagina === 'reciclaje') {
+    <app-reciclaje></app-reciclaje>
+  }
+
+  @if (pagina === 'herramientas') {
+    <app-herramientas></app-herramientas>
+  }
+
+  @if (pagina === 'veterinaria') {
+    <app-veterinaria></app-veterinaria>
+  }
+
+  @if (pagina === 'rutas') {
+    <app-rutas></app-rutas>
+  }
+
+</div>

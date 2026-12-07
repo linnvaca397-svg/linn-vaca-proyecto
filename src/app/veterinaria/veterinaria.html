@@ -1,0 +1,60 @@
+<main class="contenedor">
+  <header class="titulo">
+    <h2>Registro de mascotas en una jornada veterinaria</h2>
+    <p>Centro de Biotecnología Agropecuaria · SENA</p>
+  </header>
+
+  <section class="tarjeta">
+    <h3>Registrar mascota</h3>
+    <form (ngSubmit)="registrar()">
+      <label for="veterinaria-nombre">Nombre de la mascota</label>
+      <input id="veterinaria-nombre" type="text" name="nombre" [(ngModel)]="nombre"
+             placeholder="Ingrese el nombre">
+
+      <label for="veterinaria-medida">Peso en kilogramos</label>
+      <input id="veterinaria-medida" type="number" name="medida" [(ngModel)]="medida"
+             placeholder="Peso en kilogramos">
+
+      <label for="veterinaria-tipo">Especie</label>
+      <select id="veterinaria-tipo" name="tipo" [(ngModel)]="tipo">
+        <option value="">Seleccione una opción</option>
+        @for (opcion of opciones; track opcion) {
+          <option [value]="opcion">{{ opcion }}</option>
+        }
+      </select>
+
+      @if (mensajeError) {
+        <p class="error">{{ mensajeError }}</p>
+      }
+      <button type="submit">Registrar</button>
+    </form>
+  </section>
+
+  <section class="tarjeta">
+    <h3>Listado de mascotas</h3>
+    @if (registros.length === 0) {
+      <p class="vacio">No hay registros disponibles</p>
+    } @else {
+      @for (registro of registros; track registro.id) {
+        <article class="registro">
+          <div>
+            <h4>{{ registro.nombre }}</h4>
+            <p>Peso en kilogramos: {{ registro.medida }} kg · Especie: {{ registro.tipo }}</p>
+            @if (registro.medida >= 10) {
+              <span class="clasificacion">Mascota de peso alto</span>
+            } @else {
+              <span class="clasificacion">Mascota de peso bajo</span>
+            }
+          </div>
+          <button type="button" class="eliminar" (click)="eliminar(registro.id)">Eliminar</button>
+        </article>
+      }
+    }
+  </section>
+
+  <section class="tarjeta resumen">
+    <div><strong>{{ total }}</strong><span>Total mascotas</span></div>
+    <div><strong>{{ cantidadAltos }}</strong><span>Mascota de peso alto</span></div>
+    <div><strong>{{ cantidadBajos }}</strong><span>Mascota de peso bajo</span></div>
+  </section>
+</main>

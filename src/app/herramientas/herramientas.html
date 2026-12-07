@@ -1,0 +1,60 @@
+<main class="contenedor">
+  <header class="titulo">
+    <h2>Control de herramientas de un taller</h2>
+    <p>Centro de Biotecnología Agropecuaria · SENA</p>
+  </header>
+
+  <section class="tarjeta">
+    <h3>Registrar herramienta</h3>
+    <form (ngSubmit)="registrar()">
+      <label for="herramientas-nombre">Nombre de la herramienta</label>
+      <input id="herramientas-nombre" type="text" name="nombre" [(ngModel)]="nombre"
+             placeholder="Ingrese el nombre">
+
+      <label for="herramientas-medida">Horas acumuladas de uso</label>
+      <input id="herramientas-medida" type="number" name="medida" [(ngModel)]="medida"
+             placeholder="Horas acumuladas de uso">
+
+      <label for="herramientas-tipo">Área de uso</label>
+      <select id="herramientas-tipo" name="tipo" [(ngModel)]="tipo">
+        <option value="">Seleccione una opción</option>
+        @for (opcion of opciones; track opcion) {
+          <option [value]="opcion">{{ opcion }}</option>
+        }
+      </select>
+
+      @if (mensajeError) {
+        <p class="error">{{ mensajeError }}</p>
+      }
+      <button type="submit">Registrar</button>
+    </form>
+  </section>
+
+  <section class="tarjeta">
+    <h3>Listado de herramientas</h3>
+    @if (registros.length === 0) {
+      <p class="vacio">No hay registros disponibles</p>
+    } @else {
+      @for (registro of registros; track registro.id) {
+        <article class="registro">
+          <div>
+            <h4>{{ registro.nombre }}</h4>
+            <p>Horas acumuladas de uso: {{ registro.medida }} horas · Área de uso: {{ registro.tipo }}</p>
+            @if (registro.medida >= 50) {
+              <span class="clasificacion">Requiere revisión</span>
+            } @else {
+              <span class="clasificacion">Uso normal</span>
+            }
+          </div>
+          <button type="button" class="eliminar" (click)="eliminar(registro.id)">Eliminar</button>
+        </article>
+      }
+    }
+  </section>
+
+  <section class="tarjeta resumen">
+    <div><strong>{{ total }}</strong><span>Total herramientas</span></div>
+    <div><strong>{{ cantidadAltos }}</strong><span>Requiere revisión</span></div>
+    <div><strong>{{ cantidadBajos }}</strong><span>Uso normal</span></div>
+  </section>
+</main>
